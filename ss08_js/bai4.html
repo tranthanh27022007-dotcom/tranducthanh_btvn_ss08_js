@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      // Mảng cầu thủ
+      const players = [
+        "Messi - Forward - 25",
+        "Ronaldo - Forward - 30",
+        "Neymar - Forward - 18",
+        "De Bruyne - Midfielder - 8",
+        "Kante - Midfielder - 2",
+        "Van Dijk - Defender - 5",
+        "Alisson - Goalkeeper - 0",
+      ];
+
+      // Hàm lấy tên và đảo ngược thứ tự
+      function getReversedNames(players) {
+        return players
+          .map((player) => player.split(" - ")[0]) // Lấy phần tên
+          .reverse(); // Đảo ngược thứ tự
+      }
+    </script>
+  </body>
+</html>

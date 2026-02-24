@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      function reportTopPerformers(minPerformance, players) {
+        const result = players
+          .map((player) => {
+            const parts = player.split(" - ");
+            const name = parts[0];
+            const goals = Number(parts[2]);
+            const assists = Number(parts[3]);
+            const performance = goals + assists;
+
+            return { name, performance };
+          })
+          .filter((player) => player.performance >= minPerformance);
+
+        result
+          .map((player) => `${player.name}: ${player.performance}`)
+          .forEach((line) => console.log(line));
+
+        const totalPerformance = result.reduce(
+          (sum, player) => sum + player.performance,
+          0,
+        );
+
+        console.log(`Tổng hiệu suất: ${totalPerformance}`);
+
+        return totalPerformance;
+      }
+    </script>
+  </body>
+</html>
